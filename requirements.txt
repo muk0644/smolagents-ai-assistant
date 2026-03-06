@@ -9,4 +9,5 @@ ddgs
 requests
 duckduckgo-search
 google-search-results
+tavily-python
 Pillow

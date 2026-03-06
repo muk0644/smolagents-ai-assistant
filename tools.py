@@ -112,3 +112,30 @@ class HubStatsTool(Tool):
             return f"No models found for: {author}"
         except Exception as e:
             return f"API Error: {str(e)}"
+
+class TavilySearchTool(Tool):
+    name = "tavily_search"
+    description = "Searches the web using the Tavily API and returns relevant results."
+    inputs = {"query": {"type": "string", "description": "The search query to look up on the web."}}
+    output_type = "string"
+
+    def forward(self, query: str):
+        api_key = os.environ.get("TAVILY_API_KEY")
+        if not api_key:
+            return "Error: TAVILY_API_KEY not found in .env file."
+        try:
+            from tavily import TavilyClient
+            client = TavilyClient(api_key=api_key)
+            response = client.search(query=query, max_results=5, search_depth="basic")
+            results = response.get("results", [])
+            if not results:
+                return f"No results found for: {query}"
+            output = []
+            for r in results:
+                title = r.get("title", "No title")
+                url = r.get("url", "")
+                content = r.get("content", "")
+                output.append(f"- {title}\n  URL: {url}\n  {content}")
+            return "\n\n".join(output)
+        except Exception as e:
+            return f"Tavily Search Error: {str(e)}"

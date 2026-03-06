@@ -14,13 +14,14 @@ from smolagents import (
 
 # Import custom tools from your local file
 from tools import (
-    my_custom_tool, 
-    get_current_time_in_timezone, 
-    suggest_menu, 
-    catering_service_tool, 
-    SuperheroPartyThemeTool, 
-    WeatherInfoTool, 
-    HubStatsTool
+    my_custom_tool,
+    get_current_time_in_timezone,
+    suggest_menu,
+    catering_service_tool,
+    SuperheroPartyThemeTool,
+    WeatherInfoTool,
+    HubStatsTool,
+    TavilySearchTool
 )
 
 load_dotenv()
@@ -42,6 +43,8 @@ def initialize_agent():
     google_search_tool.name = "google_search"
     
     web_search_tool = WebSearchTool()
+
+    tavily_search_tool = TavilySearchTool()
 
     # 2. Initialize Custom Tools
     superhero_tool = SuperheroPartyThemeTool()
@@ -69,8 +72,9 @@ def initialize_agent():
         hub_stats_tool, 
         visit_webpage_tool, 
         duckduckgo_tool, 
-        web_search_tool, 
-        google_search_tool
+        web_search_tool,
+        google_search_tool,
+        tavily_search_tool
     ]
 
     # 5. Create Agent
